@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPark | Parking Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>🅿 SmartPark</h2>
+    <p class="sub">PARKING MANAGEMENT</p>
+
+    <div class="nav active">▦ Dashboard</div>
+    <div class="nav">🚘 Parking Slots</div>
+    <div class="nav">📊 Overview</div>
+
+    <div class="side-bottom">
+        <p>SMART PARKING SYSTEM</p>
+        <h3>Manage Smarter.</h3>
+    </div>
+</div>
+
+<main>
+    <header>
+        <div>
+            <p class="welcome">MANAGEMENT CONSOLE</p>
+            <h1>Parking Dashboard</h1>
+            <p class="muted">Monitor and manage your parking space.</p>
+        </div>
+        <button class="add-btn" onclick="openModal()">+ Add New Slot</button>
+    </header>
+
+    <section class="stats">
+        <div class="stat">
+            <span>Total Slots</span>
+            <h2 id="total">0</h2>
+            <small>Registered spaces</small>
+        </div>
+        <div class="stat">
+            <span>Available</span>
+            <h2 id="available">0</h2>
+            <small>Ready for parking</small>
+        </div>
+        <div class="stat">
+            <span>Occupied</span>
+            <h2 id="occupied">0</h2>
+            <small>Currently in use</small>
+        </div>
+        <div class="stat">
+            <span>Maintenance</span>
+            <h2 id="maintenance">0</h2>
+            <small>Under maintenance</small>
+        </div>
+    </section>
+
+    <section class="content">
+        <div class="section-head">
+            <div>
+                <h2>Parking Spaces</h2>
+                <p class="muted">Manage all registered parking slots</p>
+            </div>
+            <div class="filters">
+                <input type="text" id="search"
+                    placeholder="Search slot / vehicle..."
+                    oninput="renderSlots()">
+                <select id="filter" onchange="renderSlots()">
+                    <option value="ALL">All Status</option>
+                    <option value="AVAILABLE">Available</option>
+                    <option value="OCCUPIED">Occupied</option>
+                    <option value="MAINTENANCE">Maintenance</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="slotContainer" class="slot-grid"></div>
+    </section>
+</main>
+
+<div class="modal" id="modal">
+    <div class="modal-box">
+        <div class="modal-head">
+            <div>
+                <p class="welcome">SLOT CONFIGURATION</p>
+                <h2 id="modalTitle">Add Parking Slot</h2>
+            </div>
+            <button class="close" onclick="closeModal()">×</button>
+        </div>
+
+        <form id="slotForm">
+            <input type="hidden" id="slotId">
+
+            <label>Slot Number</label>
+            <input id="slotNumber" placeholder="Example: A-101" required>
+
+            <label>Vehicle Type</label>
+            <select id="vehicleType" required>
+                <option value="">Select vehicle type</option>
+                <option>Car</option>
+                <option>Bike</option>
+                <option>Truck</option>
+                <option>EV</option>
+            </select>
+
+            <label>Parking Floor</label>
+            <input id="parkingFloor" type="number" min="0" placeholder="1" required>
+
+            <label>Slot Status</label>
+            <select id="slotStatus" required>
+                <option value="AVAILABLE">Available</option>
+                <option value="OCCUPIED">Occupied</option>
+                <option value="MAINTENANCE">Maintenance</option>
+            </select>
+
+            <label>Vehicle Number</label>
+            <input id="vehicleNumber" placeholder="Optional">
+
+            <label>Hourly Rate (₹)</label>
+            <input id="hourlyRate" type="number" min="0" step="0.01" placeholder="50" required>
+
+            <button class="save-btn" type="submit">Save Parking Slot</button>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
